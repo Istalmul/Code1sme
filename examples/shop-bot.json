@@ -1,0 +1,107 @@
+{
+  "start": "welcome",
+  "invalidText": "Sorry, I didn't catch that. Please tap one of the options below (or type /reset to start over).",
+  "globalKeywords": [
+    { "match": "exact", "keywords": ["menu", "start", "home"], "next": "main" },
+    { "match": "exact", "keywords": ["hi", "hello", "hey"], "next": "welcome" }
+  ],
+  "nodes": {
+    "welcome": {
+      "type": "message",
+      "text": "Hi, welcome to Sunny Corner Shop! ☀️ I can show you our products and answer common questions.",
+      "next": "main"
+    },
+    "main": {
+      "type": "menu",
+      "text": "What would you like to do?",
+      "style": "buttons",
+      "options": [
+        { "id": "shop", "title": "Browse categories", "next": "categories" },
+        { "id": "faq", "title": "FAQs", "next": "faq" },
+        { "id": "ask", "title": "Ask a question", "next": "ask" }
+      ]
+    },
+    "categories": {
+      "type": "menu",
+      "text": "Pick a category to see what's in stock.",
+      "style": "list",
+      "button": "Categories",
+      "sectionTitle": "Shop",
+      "options": [
+        { "id": "clothing", "title": "Clothing", "description": "T-shirts, hoodies, jackets", "next": "cat_clothing" },
+        { "id": "shoes", "title": "Shoes", "description": "Sneakers and sandals", "next": "cat_shoes" },
+        { "id": "accessories", "title": "Accessories", "description": "Bags, caps, sunglasses", "next": "cat_accessories" },
+        { "id": "back", "title": "Back to main menu", "next": "main" }
+      ]
+    },
+    "cat_clothing": {
+      "type": "message",
+      "text": "👕 Clothing: cotton tees from $15, hoodies from $35, rain jackets from $60. Sizes XS–XXL.",
+      "next": "anything_else"
+    },
+    "cat_shoes": {
+      "type": "message",
+      "text": "👟 Shoes: canvas sneakers from $40, leather sandals from $30. EU sizes 36–46.",
+      "next": "anything_else"
+    },
+    "cat_accessories": {
+      "type": "message",
+      "text": "🧢 Accessories: tote bags $12, caps $18, polarised sunglasses $25.",
+      "next": "anything_else"
+    },
+    "faq": {
+      "type": "menu",
+      "text": "Frequently asked questions:",
+      "style": "list",
+      "button": "See FAQs",
+      "options": [
+        { "id": "delivery", "title": "Delivery times", "description": "When will my order arrive?", "next": "faq_delivery" },
+        { "id": "returns", "title": "Returns", "description": "How to return or exchange", "next": "faq_returns" },
+        { "id": "payment", "title": "Payment methods", "description": "Cards, cash, transfers", "next": "faq_payment" },
+        { "id": "back", "title": "Back to main menu", "next": "main" }
+      ]
+    },
+    "faq_delivery": {
+      "type": "message",
+      "text": "🚚 Local delivery takes 1–2 business days; nationwide 3–5. Free over $50.",
+      "next": "anything_else"
+    },
+    "faq_returns": {
+      "type": "message",
+      "text": "↩️ Unworn items can be returned or exchanged within 30 days with the receipt.",
+      "next": "anything_else"
+    },
+    "faq_payment": {
+      "type": "message",
+      "text": "💳 We accept cards, mobile money, bank transfer and cash on delivery.",
+      "next": "anything_else"
+    },
+    "ask": {
+      "type": "keyword",
+      "text": "Type your question in a few words (for example: delivery, returns, payment). Or type menu to go back.",
+      "rules": [
+        { "match": "contains", "keywords": ["deliver", "shipping", "arrive"], "next": "faq_delivery" },
+        { "match": "contains", "keywords": ["return", "refund", "exchange"], "next": "faq_returns" },
+        { "match": "contains", "keywords": ["pay", "card", "cash", "transfer"], "next": "faq_payment" }
+      ],
+      "fallback": "follow_up"
+    },
+    "anything_else": {
+      "type": "menu",
+      "text": "Anything else I can help with?",
+      "style": "buttons",
+      "options": [
+        { "id": "main", "title": "Main menu", "next": "main" },
+        { "id": "done", "title": "No, I'm done", "next": "bye" }
+      ]
+    },
+    "follow_up": {
+      "type": "end",
+      "text": "Thanks! I've passed your message to our team and we'll follow up here shortly. 🙌"
+    },
+    "bye": {
+      "type": "end",
+      "text": "Thanks for visiting Sunny Corner Shop! We'll follow up if you left us a request. Send any message to start again."
+    }
+  }
+}

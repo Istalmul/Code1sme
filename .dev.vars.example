@@ -1,0 +1,11 @@
+# Local values for `npm run dev` (wrangler dev). Copy to .dev.vars. These override "vars" in wrangler.jsonc.
+ENVIRONMENT=development
+VERIFY_TOKEN=change-me-to-a-random-string
+WHATSAPP_TOKEN=
+PHONE_NUMBER_ID=
+BUSINESS_ACCOUNT_ID=
+GRAPH_API_VERSION=v21.0
+APP_SECRET=
+ADMIN_PASSWORD=
+# 1 = log outgoing messages instead of calling the Graph API
+DRY_RUN=1
