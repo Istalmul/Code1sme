@@ -1,0 +1,12 @@
+# Local values for `npm run dev`. Copy to .dev.vars. These override "vars" in wrangler.jsonc.
+ENVIRONMENT=development
+# mock = answer from your uploaded text files without calling Workers AI (no Cloudflare login needed)
+AI_MODE=mock
+# 1 = log WhatsApp replies instead of sending them
+DRY_RUN=1
+VERIFY_TOKEN=local-verify-token
+META_APP_SECRET=
+META_APP_ID=
+META_CONFIG_ID=
+# Any long random string; production should use a base64 32-byte key (see README)
+ENCRYPTION_KEY=local-dev-encryption-key-change-me
